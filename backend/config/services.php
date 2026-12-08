@@ -41,6 +41,18 @@ return [
         'header'   => env('NETGSM_HEADER', 'RIPEHOME'),
     ],
 
+    // Instagram DM botu ve yorum otomasyonu (Instagram API with Instagram Login)
+    'instagram' => [
+        'enabled'      => env('INSTAGRAM_ENABLED', false),
+        'account_id'   => env('INSTAGRAM_ACCOUNT_ID'),      // işletme hesabının IG ID'si
+        'access_token' => env('INSTAGRAM_ACCESS_TOKEN'),    // uzun ömürlü Instagram kullanıcı token'ı
+        'app_secret'   => env('INSTAGRAM_APP_SECRET'),      // webhook imza doğrulaması
+        'verify_token' => env('INSTAGRAM_VERIFY_TOKEN'),    // webhook kurulum doğrulaması
+        'api_version'  => env('INSTAGRAM_API_VERSION', 'v27.0'),
+        'graph_url'    => env('INSTAGRAM_GRAPH_URL', 'https://graph.instagram.com'),
+        'site_url'     => env('SITE_URL', 'https://ripehome.com.tr'), // ürün linkleri için
+    ],
+
     // Yapay zeka sohbet botu (web sitesi) — Claude API
     'chatbot' => [
         'enabled'    => env('CHATBOT_ENABLED', true),

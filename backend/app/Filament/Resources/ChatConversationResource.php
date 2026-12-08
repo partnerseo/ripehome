@@ -62,6 +62,13 @@ class ChatConversationResource extends Resource
                     ->limit(60)
                     ->wrap(),
 
+                Tables\Columns\TextColumn::make('channel')
+                    ->label('Kanal')
+                    ->badge()
+                    ->formatStateUsing(fn ($state) => $state === 'instagram' ? 'Instagram' : 'Web')
+                    ->color(fn ($state) => $state === 'instagram' ? 'danger' : 'gray')
+                    ->description(fn (ChatConversation $r) => $r->external_username ? '@' . $r->external_username : null),
+
                 Tables\Columns\TextColumn::make('member.email')
                     ->label('Üye')
                     ->placeholder('Ziyaretçi')
@@ -70,7 +77,9 @@ class ChatConversationResource extends Resource
                 Tables\Columns\TextColumn::make('locale')
                     ->label('Dil')
                     ->badge()
-                    ->formatStateUsing(fn ($state) => strtoupper($state)),
+                    ->state(fn (ChatConversation $r) => $r->channel === 'instagram' ? null : $r->locale)
+                    ->formatStateUsing(fn ($state) => strtoupper($state))
+                    ->placeholder('—'),
 
                 Tables\Columns\TextColumn::make('message_count')
                     ->label('Mesaj')
@@ -103,6 +112,7 @@ class ChatConversationResource extends Resource
                     ->sortable(),
             ])
             ->filters([
+                Tables\Filters\SelectFilter::make('channel')->label('Kanal')->options(['web' => 'Web', 'instagram' => 'Instagram']),
                 Tables\Filters\TernaryFilter::make('needs_human')->label('Temsilci istenenler'),
                 Tables\Filters\TernaryFilter::make('is_read')->label('Okunma durumu'),
             ])

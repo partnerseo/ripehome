@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\FeaturedProductController;
 use App\Http\Controllers\Api\FeaturedSectionController;
 use App\Http\Controllers\Api\HomeSliderController;
+use App\Http\Controllers\Api\InstagramWebhookController;
 use App\Http\Controllers\Api\PageController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\SettingController;
@@ -57,6 +58,10 @@ Route::post('/iletisim', [ContactController::class, 'store'])->middleware('throt
 // ─── Yapay zeka sohbet botu ──────────────────────────────────────────────────
 Route::post('/sohbet', [ChatController::class, 'send'])->middleware(['auth.member.optional', 'throttle:chatbot-send']);
 Route::get('/sohbet/{session_id}', [ChatController::class, 'history'])->middleware(['auth.member.optional', 'throttle:chatbot-read']);
+
+// ─── Instagram webhook (Meta) ────────────────────────────────────────────────
+Route::get('/instagram/webhook', [InstagramWebhookController::class, 'verify']);
+Route::post('/instagram/webhook', [InstagramWebhookController::class, 'receive'])->middleware('throttle:600,1');
 
 // ─── Toptan Sipariş (üye girişi zorunlu + throttle: 20/gün) ──────────────────
 Route::post('/toptan-siparisler', [WholesaleOrderController::class, 'store'])

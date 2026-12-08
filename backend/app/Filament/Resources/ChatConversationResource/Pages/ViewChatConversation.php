@@ -4,6 +4,7 @@ namespace App\Filament\Resources\ChatConversationResource\Pages;
 
 use App\Filament\Resources\ChatConversationResource;
 use App\Models\ChatConversation;
+use App\Services\InstagramService;
 use Filament\Actions;
 use Filament\Forms;
 use Filament\Notifications\Notification;
@@ -52,9 +53,34 @@ class ViewChatConversation extends ViewRecord
                         ->default(true),
                 ])
                 ->action(function (array $data) {
+                    $content = trim($data['content']);
+                    $externalId = null;
+
+                    // Instagram sohbetinde yanıt kullanıcının DM kutusuna gönderilir
+                    if ($this->record->channel === 'instagram') {
+                        $lastUser = $this->record->last_user_message_at;
+                        if (!$lastUser || $lastUser->lt(now()->subDays(7))) {
+                            Notification::make()->title('Gönderilemedi')->body('Instagram yalnızca müşterinin son mesajından sonraki 7 gün içinde yanıt verilmesine izin verir.')->danger()->send();
+                            return;
+                        }
+                        try {
+                            // 24 saati geçtiyse "insan temsilci" etiketiyle (7 güne kadar) gönder
+                            $ids = app(InstagramService::class)->sendText(
+                                $this->record->external_user_id,
+                                $content,
+                                humanAgent: $lastUser->lt(now()->subHours(24)),
+                            );
+                            $externalId = $ids[0] ?? null;
+                        } catch (\Throwable $e) {
+                            Notification::make()->title('Instagram\'a gönderilemedi')->body($e->getMessage())->danger()->send();
+                            return;
+                        }
+                    }
+
                     $this->record->messages()->create([
-                        'role'    => 'admin',
-                        'content' => trim($data['content']),
+                        'role'        => 'admin',
+                        'content'     => $content,
+                        'external_id' => $externalId,
                     ]);
                     $this->record->update([
                         'bot_paused'      => (bool) $data['pause_bot'],

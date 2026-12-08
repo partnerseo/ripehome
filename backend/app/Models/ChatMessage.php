@@ -11,6 +11,7 @@ class ChatMessage extends Model
         'chat_conversation_id',
         'role',
         'content',
+        'external_id',
         'products',
         'input_tokens',
         'output_tokens',

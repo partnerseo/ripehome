@@ -3,7 +3,10 @@
     <div wire:poll.10s style="display:flex;flex-direction:column;gap:1rem">
         <x-filament::section>
             <div style="display:flex;flex-wrap:wrap;gap:.5rem 2rem;font-size:.875rem">
-                <div><span style="opacity:.6">Dil:</span> {{ strtoupper($record->locale) }}</div>
+                <div><span style="opacity:.6">Kanal:</span> {{ $record->channel === 'instagram' ? 'Instagram' : 'Web sitesi' }}@if($record->external_username) (<a href="https://instagram.com/{{ $record->external_username }}" target="_blank" style="text-decoration:underline">{{ '@' . $record->external_username }}</a>)@endif</div>
+                @if ($record->channel !== 'instagram')
+                    <div><span style="opacity:.6">Dil:</span> {{ strtoupper($record->locale) }}</div>
+                @endif
                 <div><span style="opacity:.6">Başlangıç:</span> {{ $record->created_at?->format('d.m.Y H:i') }}</div>
                 <div><span style="opacity:.6">Bot:</span> {{ $record->bot_paused ? 'Durduruldu' : 'Aktif' }}</div>
                 <div><span style="opacity:.6">Temsilci:</span> {{ $record->needs_human ? 'İsteniyor' : '—' }}</div>

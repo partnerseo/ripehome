@@ -10,6 +10,10 @@ class ChatConversation extends Model
 {
     protected $fillable = [
         'session_id',
+        'channel',
+        'external_user_id',
+        'external_username',
+        'last_user_message_at',
         'member_id',
         'locale',
         'page_url',
@@ -28,6 +32,7 @@ class ChatConversation extends Model
         'is_read' => 'boolean',
         'message_count' => 'integer',
         'last_message_at' => 'datetime',
+        'last_user_message_at' => 'datetime',
     ];
 
     public function member(): BelongsTo

@@ -49,7 +49,7 @@ class ChatbotService
      *
      * @return array{text: string, products: array, needs_human: bool, input_tokens: ?int, output_tokens: ?int}
      */
-    public function reply(ChatConversation $conversation, string $userMessage, ?int $currentMessageId = null, bool $isMember = false): array
+    public function reply(ChatConversation $conversation, string $userMessage, ?int $currentMessageId = null, bool $isMember = false, ?string $commentOnPost = null): array
     {
         $locale = array_key_exists($conversation->locale, self::LANG_NAMES) ? $conversation->locale : 'tr';
         app()->setLocale($locale);
@@ -72,7 +72,7 @@ class ChatbotService
                     'cacheControl' => ['type' => 'ephemeral'],
                 ],
             ],
-            messages: $this->buildMessages($conversation, $userMessage, $found, $locale, $currentMessageId, $isMember),
+            messages: $this->buildMessages($conversation, $userMessage, $found, $locale, $currentMessageId, $isMember, $commentOnPost),
             outputConfig: ['effort' => config('services.chatbot.effort')],
         );
 
@@ -117,7 +117,7 @@ class ChatbotService
     }
 
     /** Konuşma geçmişini Claude mesaj dizisine çevirir. Son kullanıcı turuna ürün bağlamı eklenir. */
-    private function buildMessages(ChatConversation $conversation, string $userMessage, Collection $found, string $locale, ?int $currentMessageId, bool $isMember): array
+    private function buildMessages(ChatConversation $conversation, string $userMessage, Collection $found, string $locale, ?int $currentMessageId, bool $isMember, ?string $commentOnPost = null): array
     {
         $history = $conversation->messages()
             ->when($currentMessageId, fn ($q) => $q->where('id', '<', $currentMessageId))
@@ -151,8 +151,19 @@ class ChatbotService
         }
 
         $context = $this->formatProducts($found, $locale, $isMember);
+        if ($conversation->channel === 'instagram') {
+            $channel = $commentOnPost !== null
+                ? "Channel: Instagram. The user commented on one of our Instagram posts and this is the ONE private message we can send them about it; answer their comment and invite them to reply here in DM.\n"
+                : "Channel: Instagram direct message.\n";
+            $language = "Visitor language: reply in the language the user writes in\n";
+        } else {
+            $channel = "Channel: website chat\n";
+            $language = "Visitor language: " . self::LANG_NAMES[$locale] . " ({$locale})\n";
+        }
+
         $turn = "<site_context>\n"
-            . "Visitor language: " . self::LANG_NAMES[$locale] . " ({$locale})\n"
+            . $channel
+            . $language
             . "Visitor is a logged-in member: " . ($isMember ? 'yes' : 'no') . "\n"
             . "Products matching this message:\n{$context}\n"
             . "</site_context>\n\n"
@@ -191,10 +202,10 @@ class ChatbotService
                 })->filter()->implode("\n\n");
 
             return <<<PROMPT
-You are the online sales assistant of RipeHome (ripehome.com.tr), a Turkish manufacturer of luxury home textiles (towels, bathrobes, bed linen, etc.) that sells mainly wholesale (B2B) to hotels, shops and resellers. You chat with visitors in the chat window on the website.
+You are the online sales assistant of RipeHome (ripehome.com.tr), a Turkish manufacturer of luxury home textiles (towels, bathrobes, bed linen, etc.) that sells mainly wholesale (B2B) to hotels, shops and resellers. You chat with customers in the chat window on the website and in Instagram direct messages (the channel is given in <site_context>).
 
 ## How to answer
-- Reply in the visitor's language (given in <site_context>). Keep answers short and friendly: 1-4 sentences, like a helpful shop assistant on chat. Use plain text; short bullet lists are fine, no headings or tables.
+- Reply in the visitor's language (given in <site_context>). Keep answers short and friendly: 1-4 sentences, like a helpful shop assistant on chat. Use plain text with no markdown (no **bold**, headings or tables); short dash lists are fine.
 - Only state facts that appear in this prompt or in <site_context>: product names, prices, minimum order quantities, production times, contact details. If you don't know something (exact stock, custom pricing, shipping cost to a specific place, order status), say so and offer to connect them with the team.
 - Prices are wholesale unit prices in US dollars and are shown only to logged-in members. If <site_context> says the visitor is not a member, never state or guess a price: explain that prices become visible after a quick free sign-up / login with their e-mail (the "Fiyatı Gör" button or the account icon on the site). For bulk/custom quotes, logo embroidery or special sizes, point them to the wholesale order form on the site or to WhatsApp/phone.
 - To recommend a product, write the marker [[urun:ID]] on its own line, using an ID from <site_context>. Each marker is shown to the visitor as a product card with photo, link and (for members) price, so don't paste URLs. Recommend at most 3 products per reply, and only products listed in <site_context>.
