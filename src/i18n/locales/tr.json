@@ -631,5 +631,26 @@
     "goOrder": "Sipariş Ver",
     "browseProducts": "Ürünleri Keşfet",
     "backToLogin": "Giriş sayfasına dön →"
+  },
+  "chat": {
+    "open": "Sohbeti aç",
+    "close": "Kapat",
+    "tooltip": "Asistana sorun",
+    "title": "RipeHome Asistan",
+    "subtitle": "Genellikle hemen yanıt verir",
+    "welcome": "Merhaba! 👋 Ben RipeHome'un yapay zeka asistanıyım.\nÜrünler, toptan sipariş, minimum adet veya üretim süresi hakkında sorabilirsiniz.",
+    "placeholder": "Mesajınızı yazın…",
+    "send": "Gönder",
+    "agent": "Müşteri temsilcisi",
+    "seePrice": "Fiyatı gör",
+    "view": "İncele",
+    "error": "Mesaj gönderilemedi. Lütfen tekrar deneyin.",
+    "disclaimer": "Yapay zeka asistanı · yanıtlar hatalı olabilir",
+    "quick": {
+      "products": "Hangi ürünleriniz var?",
+      "wholesale": "Toptan nasıl sipariş veririm?",
+      "price": "Fiyatları nasıl görebilirim?",
+      "human": "Bir temsilciyle görüşmek istiyorum"
+    }
   }
 }

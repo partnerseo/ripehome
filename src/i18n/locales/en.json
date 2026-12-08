@@ -632,5 +632,26 @@
     "goOrder": "Place Order",
     "browseProducts": "Browse Products",
     "backToLogin": "Back to login →"
+  },
+  "chat": {
+    "open": "Open chat",
+    "close": "Close",
+    "tooltip": "Ask our assistant",
+    "title": "RipeHome Assistant",
+    "subtitle": "Usually replies instantly",
+    "welcome": "Hi! 👋 I'm RipeHome's AI assistant.\nAsk me about products, wholesale orders, minimum quantities or production times.",
+    "placeholder": "Type your message…",
+    "send": "Send",
+    "agent": "Customer representative",
+    "seePrice": "See price",
+    "view": "View",
+    "error": "Message could not be sent. Please try again.",
+    "disclaimer": "AI assistant · answers may contain mistakes",
+    "quick": {
+      "products": "What products do you have?",
+      "wholesale": "How do I place a wholesale order?",
+      "price": "How can I see prices?",
+      "human": "I'd like to talk to a person"
+    }
   }
 }

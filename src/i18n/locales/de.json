@@ -629,5 +629,26 @@
     "goOrder": "Bestellung aufgeben",
     "browseProducts": "Produkte entdecken",
     "backToLogin": "Zurück zur Anmeldung →"
+  },
+  "chat": {
+    "open": "Chat öffnen",
+    "close": "Schließen",
+    "tooltip": "Fragen Sie unseren Assistenten",
+    "title": "RipeHome Assistent",
+    "subtitle": "Antwortet meist sofort",
+    "welcome": "Hallo! 👋 Ich bin der KI-Assistent von RipeHome.\nFragen Sie mich zu Produkten, Großhandelsbestellungen, Mindestmengen oder Produktionszeiten.",
+    "placeholder": "Nachricht eingeben…",
+    "send": "Senden",
+    "agent": "Kundenberater",
+    "seePrice": "Preis ansehen",
+    "view": "Ansehen",
+    "error": "Nachricht konnte nicht gesendet werden. Bitte erneut versuchen.",
+    "disclaimer": "KI-Assistent · Antworten können Fehler enthalten",
+    "quick": {
+      "products": "Welche Produkte haben Sie?",
+      "wholesale": "Wie bestelle ich im Großhandel?",
+      "price": "Wie sehe ich die Preise?",
+      "human": "Ich möchte mit einem Mitarbeiter sprechen"
+    }
   }
 }

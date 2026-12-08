@@ -41,4 +41,13 @@ return [
         'header'   => env('NETGSM_HEADER', 'RIPEHOME'),
     ],
 
+    // Yapay zeka sohbet botu (web sitesi) — Claude API
+    'chatbot' => [
+        'enabled'    => env('CHATBOT_ENABLED', true),
+        'api_key'    => env('ANTHROPIC_API_KEY'),
+        'model'      => env('CHATBOT_MODEL', 'claude-opus-5-5'),
+        'effort'     => env('CHATBOT_EFFORT', 'low'),
+        'max_tokens' => (int) env('CHATBOT_MAX_TOKENS', 4000),
+    ],
+
 ];

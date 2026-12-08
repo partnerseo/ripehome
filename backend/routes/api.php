@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BlogPostController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\FeaturedProductController;
 use App\Http\Controllers\Api\FeaturedSectionController;
@@ -52,6 +53,10 @@ Route::middleware('throttle:120,1')->group(function () {
 
 // ─── İletişim formu (throttle: 10/saat — spam koruması) ──────────────────────
 Route::post('/iletisim', [ContactController::class, 'store'])->middleware('throttle:10,60');
+
+// ─── Yapay zeka sohbet botu ──────────────────────────────────────────────────
+Route::post('/sohbet', [ChatController::class, 'send'])->middleware(['auth.member.optional', 'throttle:chatbot-send']);
+Route::get('/sohbet/{session_id}', [ChatController::class, 'history'])->middleware(['auth.member.optional', 'throttle:chatbot-read']);
 
 // ─── Toptan Sipariş (üye girişi zorunlu + throttle: 20/gün) ──────────────────
 Route::post('/toptan-siparisler', [WholesaleOrderController::class, 'store'])

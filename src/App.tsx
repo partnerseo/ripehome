@@ -12,6 +12,7 @@ import { getSiteSeo } from './lib/api';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import StickyContact from './components/StickyContact';
+import ChatWidget from './components/ChatWidget';
 import Home from './pages/Home';
 import ProductDetail from './pages/ProductDetail';
 import CategoryPage from './pages/CategoryPage';
@@ -206,6 +207,7 @@ function AppLayout() {
       </ErrorBoundary>
       <Footer />
       <StickyContact />
+      <ChatWidget />
       <AuthModal />
     </div>
   );
