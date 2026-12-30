@@ -5,21 +5,23 @@ const VERI = {
   whatsapp: '',              // örn. '905xxxxxxxxx'; boşken WhatsApp kişi seçtirir
   telefon: '0555 555 55 55',
   fiyatGoster: true,         // false: her yerde "Teklif isteyin" yazar
-  // foto: dikey fotoğraf en iyi durur, ilki kartta görünür. Şu anki fotoğraflar temsilidir.
+  // foto: dikey fotoğraf en iyi durur, ilki kartta, hepsi detay galerisinde görünür. Şu anki fotoğraflar temsilidir.
   kapak: 'foto/kapak.jpg',
+  kapakTekne: 'foto/kapak-tekne.webp',  // aynı karenin yalnız teknesi, başlığın önünde durur
   // akis: [kalkıştan kaç dakika sonra, başlık, açıklama]
+  // uygun: teknenin öne çıktığı organizasyonlar (detay penceresinde görünür)
   // dolu: bugünden kaç gün sonrası dolu (canlıda takvimden gelecek)
   tekneler: [
-    { id:'dalga', ad:'Dalga', tur:'Motoryat', kisi:12, boy:18, saat:9000, foto:['foto/dalga.jpg'], dolu:[2,3,9,10,16,24],
+    { id:'dalga', ad:'Dalga', tur:'Motoryat', kisi:12, boy:18, saat:9000, foto:['foto/dalga.jpg','foto/dalga-2.jpg','foto/dalga-3.jpg'], uygun:['teklif','dogum','yemek'], dolu:[2,3,9,10,16,24],
       ozet:'Küçük ve özel kutlamalar için, üst güvertesi açık.',
       ozellik:['Üst güvertede oturma alanı','Klimalı salon','2 kabin, 2 banyo','Bluetooth ses sistemi','Yüzme platformu'] },
-    { id:'mercan', ad:'Mercan', tur:'Ahşap gulet', kisi:30, boy:26, saat:12000, foto:['foto/mercan.jpg'], dolu:[4,5,11,12,13,26],
+    { id:'mercan', ad:'Mercan', tur:'Ahşap gulet', kisi:30, boy:26, saat:12000, foto:['foto/mercan.jpg','foto/mercan-2.jpg'], uygun:['dogum','yemek'], dolu:[4,5,11,12,13,26],
       ozet:'Uzun sofralar ve gün boyu turlar için geniş güverte.',
       ozellik:['30 kişilik yemek masası','Mutfak ve aşçı','Ön güvertede minderler','4 kabin','Gölgelik'] },
-    { id:'sahne', ad:'Sahne', tur:'Davet teknesi', kisi:120, boy:32, saat:22000, foto:['foto/sahne.jpg'], dolu:[3,4,10,17,18,25],
+    { id:'sahne', ad:'Sahne', tur:'Davet teknesi', kisi:120, boy:32, saat:22000, foto:['foto/sahne.jpg','foto/sahne-2.jpg','foto/sahne-3.jpg'], uygun:['dugun','kurumsal'], dolu:[3,4,10,17,18,25],
       ozet:'Düğün, mezuniyet ve şirket davetleri için iki kapalı kat ve teras.',
       ozellik:['İki kapalı salon, açık teras','DJ kabini ve dans pisti','Projeksiyon ve mikrofon','Catering mutfağı','4 tuvalet'] },
-    { id:'poyraz', ad:'Poyraz', tur:'Yelkenli katamaran', kisi:18, boy:14, saat:10500, foto:['foto/poyraz.jpg'], dolu:[1,8,15,16,22],
+    { id:'poyraz', ad:'Poyraz', tur:'Yelkenli katamaran', kisi:18, boy:14, saat:10500, foto:['foto/poyraz.jpg','foto/poyraz-2.jpg','foto/poyraz-3.jpg'], uygun:['teklif','dogum','yemek'], dolu:[1,8,15,16,22],
       ozet:'Sallantısı az; çocuklu gruplar ve yüzme molaları için.',
       ozellik:['Ön filede güneşlenme','Şnorkel takımı','Geniş arka güverte','2 kabin','Mangal'] }
   ],
