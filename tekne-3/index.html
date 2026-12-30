@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Lodos davetiye demo</title>
+<meta name="claude:search" content="Tekne organizasyonu için üçüncü örnek web sitesi. Ziyaretçi isim, gün ve tekne seçerek kendi davetiyesini hazırlar, iki tekneyi yan yana karşılaştırır ve WhatsApp mesajı oluşturur. Bordo ve gün batımı renkleri, ışıklı gulet fotoğrafı. Yat kiralama, düğün davetiyesi, yacht charter demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta name="description" content="Teknede düğün, doğum günü ve davetler. Davetiyenizi hazırlayın, tekneniz ayrılsın.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bordo:#4a0e20;--koyu:#33070f;--pembe:#fbe3da;--turuncu:#ff8f52;--ink:#33070f;--gri:#7a4650}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color-scheme:light;background:var(--pembe);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.ser{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}h1{font-size:clamp(40px,4.9vw,72px)}h2{font-size:clamp(34px,4.6vw,62px)}h3{font-size:clamp(25px,2.4vw,34px)}
+p{margin:0}ul{margin:0;padding:0;list-style:none}a{color:inherit}img{display:block;max-width:100%}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--turuncu);outline-offset:3px}
+.b{padding-inline:max(4vw,16px,calc(50vw - 660px))}.y{padding-block:clamp(68px,9vw,130px)}
+.dug{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;border-radius:12px;background:var(--turuncu);color:var(--ink);font-weight:600;text-decoration:none;text-align:center}.dug:hover{background:#ffa878}.dug.bos{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.dug.bos:hover{background:#ffffff1f}
+#ust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bordo);color:#fff;min-height:min(100svh,960px)}
+#sol{padding:26px clamp(16px,4vw,64px) 44px max(4vw,16px,calc(50vw - 660px));display:flex;flex-direction:column;gap:26px}
+nav.ana{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-bottom:auto}nav.ana .ser{font-size:29px;margin-right:auto}nav.ana a{text-decoration:none;padding-block:10px;font-weight:500}nav.ana a:hover{text-decoration:underline;text-underline-offset:6px}
+#sol>p{font-size:19px;color:#f3cfc8;max-width:30em}
+#fr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}#fr label{grid-column:span 3;font-size:15px;font-weight:500}#fr .u{grid-column:span 2}
+select,input[type=text],input[type=date]{width:100%;min-height:52px;border:0;border-radius:12px;background:#fff;color:var(--ink);color-scheme:light;padding:8px 14px;font-size:17px;font-weight:400;margin-top:4px;-webkit-appearance:none;appearance:none}select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2333070f' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:34px}
+#eks{display:flex;flex-wrap:wrap;gap:0 18px;font-size:16px}#eks label{display:flex;gap:9px;align-items:center;min-height:42px;cursor:pointer}input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--turuncu);flex:none}
+#uy{font-weight:500;color:#ffd9c2}#uy:empty{display:none}
+#git{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}#git .f{line-height:1.25}#git .f b{display:block;font-size:24px}#git .f span{font-size:14px;color:#f3cfc8}
+#sag{position:relative;display:grid;place-items:center;padding:40px 20px;overflow:hidden;isolation:isolate}#sag>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;z-index:-1}
+#kart{width:min(400px,100%);background:var(--pembe);color:var(--bordo);border-radius:18px;text-align:center;padding:38px 28px 24px;clip-path:inset(0 round 18px);display:grid;gap:16px;position:relative;rotate:-2deg}
+#kart .ad{font-size:clamp(36px,4vw,52px);overflow-wrap:anywhere}#kart .c{font-size:19px;line-height:1.35}#kart .g{border-block:1.5px dashed #b57b7b;margin-inline:-28px;padding:18px 28px;position:relative;display:grid;gap:3px}#kart .g::before,#kart .g::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#2a1013;translate:0 -50%;left:-13px}#kart .g::after{left:auto;right:-13px}#kart .g b{font:400 27px/1.2 "Young Serif",serif}
+#kart .t{display:flex;justify-content:space-between;text-align:left;gap:14px}#kart .t span{font-size:14px;color:var(--gri);display:block}#kart .t b{font-weight:600}
+.bas{display:grid;gap:12px;margin-bottom:clamp(32px,4vw,56px);max-width:760px}.bas p{font-size:19px;color:var(--gri)}
+#se{display:flex;gap:10px;height:620px}#se>div{position:relative;flex:1;border-radius:18px;overflow:hidden;background:var(--bordo);transition:flex .45s;color:#fff}#se>div.ac{flex:5.2}#se img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#se>div>button{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(#33070f1a 40%,#33070fe0);color:#fff;display:flex;align-items:flex-end;padding:22px}#se>div>button span{writing-mode:vertical-rl;rotate:180deg;font-size:23px;white-space:nowrap;text-align:left}
+#se .ic{position:absolute;inset:auto 0 0;padding:100px 30px 28px;background:linear-gradient(#33070f00,#33070fe8 34%);display:grid;gap:14px}#se .ic h3{font-size:clamp(32px,3.6vw,48px)}#se .ic ul{display:flex;flex-wrap:wrap;gap:4px 24px}#se .ic div{display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center}
+#tekneler{background:#fff}#kucuk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:40px}#kucuk button{border:0;background:none;padding:0;text-align:left;font-weight:600}#kucuk img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:8px;opacity:.5}#kucuk button:hover img{opacity:.8}#kucuk [aria-pressed=true] img{opacity:1;outline:3px solid var(--turuncu);outline-offset:3px}#kucuk span{display:block;font-weight:400;font-size:15px;color:var(--gri)}
+#kars{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(16px,4vw,56px)}#kars article{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:22px}#kars article>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px}#kars h3{font-size:clamp(30px,4vw,50px)}#kars h3+p{color:var(--gri);margin-top:6px}
+.cb{display:grid;gap:14px}.cb div span{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:16px}.cb b{font-weight:600}.cb i{display:block;height:12px;border-radius:6px;background:var(--pembe);margin-top:5px;overflow:hidden}.cb i::before{content:"";display:block;height:100%;width:var(--w);background:var(--bordo);border-radius:6px}
+#kars li{border-top:1px solid #ebcfc7;padding-block:9px}#kars .dug{justify-self:start}
+#sss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:44px}#sl{display:grid;gap:12px}details{background:#fff;border-radius:14px;padding:4px 22px}summary{cursor:pointer;font-weight:600;font-size:19px;padding-block:15px}details p{padding-bottom:18px;color:var(--gri)}
+footer{background:var(--bordo);color:#fff;padding-block:64px 28px;display:grid;gap:48px}footer .f{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center}footer .ser{font-size:clamp(56px,11vw,150px);line-height:.9}footer small{font-size:14px;color:#f3cfc8}footer label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+@media(max-width:900px){#ust{position:relative}#sag{order:-1}nav.ana{position:absolute;z-index:2;top:16px;left:max(4vw,16px);right:max(4vw,16px);text-shadow:0 1px 10px #33070f}#ust{grid-template-columns:minmax(0,1fr)}#sol{padding-inline:max(4vw,16px)}#sag{padding-block:96px 48px}#sol{padding-top:36px}#sss{grid-template-columns:minmax(0,1fr)}
+#se{flex-direction:column;height:auto}#se>div{flex:none!important;min-height:84px}#se>div.ac{min-height:500px}#se>div>button{align-items:center;background:#33070f8c}#se>div>button span{writing-mode:horizontal-tb;rotate:none}}
+@media(max-width:600px){nav.ana a:nth-of-type(3){display:none}#fr{grid-template-columns:repeat(2,minmax(0,1fr))}#fr label,#fr .u{grid-column:span 1}#fr .tam,#fr label[for=kisi]{grid-column:1/-1}#kucuk{grid-template-columns:repeat(2,minmax(0,1fr))}#kars .dug{justify-self:stretch;padding-inline:8px}#git .dug{flex:1 1 100%}#se .ic{padding-inline:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body><main>
+<section id="ust"><div id="sol"><nav class="ana" aria-label="Ana menü"><span class="ser marka">Lodos</span><a href="#org">Organizasyonlar</a><a href="#tekneler">Tekneler</a><a href="#sss">Sorular</a></nav>
+<h1>Davetiye sizden, tekne bizden</h1><p>Siz yazdıkça davetiye değişir. Beğenince tarihinizi ayırtın, sonra misafirlerinize gönderin.</p>
+<div id="fr"><label class="tam" for="kim">Davet sahibi<input type="text" id="kim" maxlength="32" autocomplete="off"></label><label class="tam" for="org-s">Ne için<select id="org-s"></select></label><label class="u" for="gun">Gün<input type="date" id="gun"></label><label class="u" for="saat">Kalkış<select id="saat"></select></label><label class="u" for="kisi">Misafir<select id="kisi"></select></label><label class="tam u" for="tek" style="grid-column:1/-1">Tekne<select id="tek"></select></label></div>
+<div id="eks"></div><p id="uy" role="status"></p>
+<div id="git"><a class="dug" id="wa" target="_blank" rel="noopener">WhatsApp ile yer ayırtın</a><button class="dug bos" id="kop">Davetiyeyi kopyala</button><div class="f" id="fy"></div></div></div>
+<div id="sag"><img id="kapak" alt="Gün batımında ışıkları yanan ahşap gulet"><div id="kart" aria-live="polite"></div></div></section>
+<section id="org" class="b y"><div class="bas"><h2>Hangi gün için geliyorsunuz?</h2><p>Birini açın, pakette neler olduğunu görün.</p></div><div id="se"></div></section>
+<section id="tekneler" class="b y"><div class="bas"><h2>İki tekneyi yan yana koyun</h2><p>Fotoğraflardan ikisini seçin, farkı aşağıda görün.</p></div><div id="kucuk"></div><div id="kars"></div></section>
+<section id="sss" class="b y"><h2>Sormadan önce bakın</h2><div id="sl"></div></section></main>
+<footer class="b"><div class="f"><span class="ser marka">Lodos</span><span id="tel" style="font-size:22px;font-weight:600"></span></div><div class="f"><small>Demo: fotoğraflar temsili; isimler, tekneler, fiyatlar, koşullar ve dolu günler örnektir.</small><label><input type="checkbox" id="fiyat"> Fiyatları göster</label></div></footer>
+<script src="veri.js"></script><script>{
+const $=i=>document.getElementById(i),V=VERI,T=V.tekneler,O=V.organizasyonlar,TL=n=>n.toLocaleString('tr-TR')+' TL',bul=(l,i)=>l.find(x=>x.id===i),esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const bugun=new Date();bugun.setHours(0,0,0,0);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,gunSonra=n=>new Date(bugun.getFullYear(),bugun.getMonth(),bugun.getDate()+n),oku=k=>{const[y,m,d]=k.split('-');return new Date(y,m-1,d)};
+const dolu=(t,k)=>t.dolu.some(n=>iso(gunSonra(n))===k),gecerli=k=>/^\d{4}-\d\d-\d\d$/.test(k)&&k>=iso(gunSonra(1))&&k<=iso(gunSonra(365));
+const enCok=Math.max(...T.map(t=>t.kisi)),KAC=[2,4,6,8,10,12,15,18,20,25,30,40,50,60,80,100,120].filter(n=>n<=enCok);
+let s={fiyat:V.fiyatGoster,kim:'',org:'dugun',kisi:80,tekne:'sahne',elle:false,gun:iso(gunSonra(30)),saat:'18:00',ek:[],iki:['mercan','sahne'],ac:'dugun'};
+const enKucuk=()=>[...T].sort((a,b)=>a.kisi-b.kisi).find(t=>t.kisi>=s.kisi).id,uygun=()=>{if(!s.elle||bul(T,s.tekne).kisi<s.kisi){s.elle=false;s.tekne=enKucuk()}};
+const orgSec=i=>{s.org=s.ac=i;s.kisi=bul(O,i).kisi;uygun()},kim=()=>s.kim.trim()||bul(O,s.org).kim;
+const toplam=()=>bul(T,s.tekne).saat*bul(O,s.org).sure+bul(O,s.org).paket+s.ek.reduce((a,e)=>a+bul(V.ekler,e).fiyat,0);
+const gunYaz=()=>oku(s.gun).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'}),saatYaz=()=>s.saat.replace(':','.');
+const hazir=()=>gecerli(s.gun)&&!dolu(bul(T,s.tekne),s.gun);
+const davet=()=>`${kim()} ${bul(O,s.org).davet}.\n${gunYaz()}, saat ${saatYaz()}\n${bul(T,s.tekne).ad} teknesi`;
+const mesaj=()=>['Merhaba, tekne organizasyonu için yer ayırtmak istiyorum.',`Davet sahibi: ${kim()}`,`Organizasyon: ${bul(O,s.org).ad}`,`Tekne: ${bul(T,s.tekne).ad}`,`Gün: ${gunYaz()}, ${saatYaz()} (${bul(O,s.org).sure} saat)`,`Kişi: ${s.kisi}`,s.ek.length&&`Ekler: ${s.ek.map(e=>bul(V.ekler,e).ad).join(', ')}`,s.fiyat&&`Sitedeki tahmini tutar: ${TL(toplam())}`].filter(Boolean).join('\n');
+function kart(){const o=bul(O,s.org),t=bul(T,s.tekne),h=hazir(),g=gecerli(s.gun);
+  $('kart').innerHTML=`<div class="ser ad">${esc(kim())}</div><p class="c">${o.davet}</p><div class="g"><b>${g?oku(s.gun).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):'Gün seçin'}</b><span>${g?oku(s.gun).toLocaleDateString('tr-TR',{weekday:'long'})+', ':''}${saatYaz()}</span></div><div class="t"><div><span>Tekne</span><b>${t.ad}</b></div><div style="text-align:right"><span>Süre</span><b>${o.sure} saat</b></div></div>`;
+  $('uy').textContent=!g?'Yarından başlayarak bir yıl içinde bir gün seçin.':h?'':`${t.ad} o gün dolu. Başka bir gün ya da tekne seçin.`;
+  if(h){$('wa').href=`https://wa.me/${V.whatsapp}?text=${encodeURIComponent(mesaj())}`;$('wa').removeAttribute('aria-disabled')}else{$('wa').removeAttribute('href');$('wa').setAttribute('aria-disabled','true')}$('wa').style.opacity=h?1:.45;$('kop').disabled=!h;
+  $('fy').innerHTML=`<b>${s.fiyat?TL(toplam()):'Size özel teklif'}</b><span>${s.fiyat?'tahmini, ödeme alınmaz':'mesajınıza fiyatla dönülür'}</span>`}
+function form(){$('kim').value=s.kim;$('kim').placeholder=bul(O,s.org).kim;$('org-s').value=s.org;$('gun').value=s.gun;$('saat').value=s.saat;$('kisi').value=s.kisi;
+  $('tek').innerHTML=T.map(t=>`<option value="${t.id}" ${t.kisi<s.kisi?'disabled':''}>${t.ad}, ${t.tur.toLocaleLowerCase('tr-TR')}, ${t.kisi} kişiye kadar</option>`).join('');$('tek').value=s.tekne;
+  $('eks').innerHTML=V.ekler.map(e=>`<label><input type="checkbox" id="ek-${e.id}" data-ek="${e.id}" ${s.ek.includes(e.id)?'checked':''}>${e.ad}</label>`).join('')}
+function serit(){$('se').innerHTML=O.map(o=>o.id===s.ac?`<div class="ac"><img src="${o.foto}" alt="${o.ad}"><div class="ic"><h3>${o.ad}</h3><p>${o.ozet}</p><ul>${o.dahil.map(x=>`<li>${x}</li>`).join('')}</ul><div><button class="dug" data-git="${o.id}">Davetiyesini yap</button><b>${o.sure} saat${s.fiyat?`, paket ${TL(o.paket)}`:''}</b></div></div></div>`:`<div><img src="${o.foto}" alt=""><button data-ac="${o.id}" aria-expanded="false"><span class="ser">${o.ad}</span></button></div>`).join('')}
+function kars(){$('kucuk').innerHTML=T.map(t=>`<button data-iki="${t.id}" aria-pressed="${s.iki.includes(t.id)}"><img src="${t.foto[0]}" alt="">${t.ad}<span>${t.tur}</span></button>`).join('');
+  const en=k=>Math.max(...T.map(t=>t[k])),c=(a,d,k,t)=>`<div><span>${a}<b>${d}</b></span><i style="--w:${t[k]/en(k)*100}%"></i></div>`;
+  $('kars').innerHTML=s.iki.map(i=>bul(T,i)).map(t=>`<article><img src="${t.foto[0]}" alt="${t.ad}, ${t.tur}"><div><h3>${t.ad}</h3><p>${t.ozet}</p></div><div class="cb">${c('Kapasite',t.kisi+' kişi','kisi',t)}${c('Boy',t.boy+' m','boy',t)}${s.fiyat?c('Saati',TL(t.saat),'saat',t):''}</div><ul>${t.ozellik.map(x=>`<li>${x}</li>`).join('')}</ul><button class="dug" data-tek="${t.id}">${t.ad} ile davetiye yap</button></article>`).join('')}
+const ciz=()=>{form();kart();serit();kars()},kur=d=>{if(d&&d.org)s={...s,...d};$('fiyat').checked=s.fiyat;ciz()};
+document.querySelectorAll('.marka').forEach(e=>e.textContent=V.marka);$('tel').textContent=V.telefon;$('kapak').src=V.kapak;$('gun').min=iso(gunSonra(1));$('gun').max=iso(gunSonra(365));
+$('org-s').innerHTML=O.map(o=>`<option value="${o.id}">${o.ad}</option>`).join('');$('saat').innerHTML=['10:00','12:00','14:00','16:00','18:00','20:00'].map(x=>`<option value="${x}">${x.replace(':','.')}</option>`).join('');$('kisi').innerHTML=KAC.map(n=>`<option value="${n}">${n} kişi</option>`).join('');
+$('sl').innerHTML=V.sorular.map(([a,b],i)=>`<details${i?'':' open'}><summary>${a}</summary><p>${b}</p></details>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,yukari=()=>{$(innerWidth>900?'ust':'sol').scrollIntoView();$('kim').focus({preventScroll:true})};
+  if(d.ac){s.ac=d.ac;serit();$('se').querySelector('.ac .dug').focus({preventScroll:true})}
+  else if(d.git){orgSec(d.git);ciz();yukari()}
+  else if(d.tek){s.tekne=d.tek;s.elle=true;s.kisi=Math.min(s.kisi,bul(T,d.tek).kisi);ciz();yukari()}
+  else if(d.iki){if(!s.iki.includes(d.iki))s.iki=[s.iki[1],d.iki];kars();document.querySelector(`[data-iki="${d.iki}"]`).focus({preventScroll:true})}
+  else if(b.id==='kop'){const y=t=>{b.textContent=t;setTimeout(()=>b.textContent='Davetiyeyi kopyala',2200)};navigator.clipboard?navigator.clipboard.writeText(davet()).then(()=>y('Kopyalandı'),()=>y('Kopyalanamadı')):y('Kopyalanamadı')}});
+document.addEventListener('input',e=>{if(e.target.id==='kim'){s.kim=e.target.value;kart()}});
+document.addEventListener('change',e=>{const x=e.target;if(x.id==='org-s'){orgSec(x.value);form();kart();serit()}else if(x.id==='gun'){s.gun=x.value;kart()}else if(x.id==='saat'){s.saat=x.value;kart()}else if(x.id==='kisi'){s.kisi=+x.value;uygun();form();kart()}else if(x.id==='tek'){s.tekne=x.value;s.elle=true;kart()}else if(x.id==='fiyat'){s.fiyat=x.checked;kart();serit();kars()}else if(x.dataset.ek){s.ek=V.ekler.map(k=>k.id).filter(k=>k===x.dataset.ek?x.checked:s.ek.includes(k));kart()}});
+const h=window.claude?.hot;h?.snapshot?.(()=>s);h?.ready?h.ready(kur):kur(h?.data);if(!$('se').innerHTML)kur();
+}</script></body></html>
